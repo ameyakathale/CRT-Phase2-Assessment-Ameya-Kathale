@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: ameya_kathale_post_test
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  h2:
+    console:
+      enabled: true
+
+  # Allows multiple beans with same name across sections (safety net)
+  main:
+    allow-bean-definition-overriding: true
+
+  security:
+    user:
+      name: user
+      password: password
+
+server:
+  port: 8080
+
+# Disable Eureka registration — no Eureka server running locally
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false

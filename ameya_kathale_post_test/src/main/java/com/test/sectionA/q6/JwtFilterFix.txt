@@ -1,0 +1,15 @@
+// Q6 - JWT Filter Explanation and Bug Fix
+
+/*
+ (a) What this filter does:
+     It reads the Authorization header from every request.
+     If it finds a valid JWT token, it extracts the username and sets
+     the authentication in Spring Security's context so the user is treated as logged in.
+
+ (b) Bug:
+     "Bearer " is 7 characters (B-e-a-r-e-r-space), but substring(6) skips only 6.
+     That leaves a leading space in the token, making it invalid every time.
+
+     Wrong:  String token = header.substring(6);
+     Fixed:  String token = header.substring(7);
+*/

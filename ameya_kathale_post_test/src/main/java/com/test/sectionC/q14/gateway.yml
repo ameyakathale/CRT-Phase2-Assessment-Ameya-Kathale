@@ -1,0 +1,20 @@
+# Q14 - Spring Cloud Gateway routes
+#
+# API Gateway = single entry point for all services.
+# Benefits:
+#   1. Centralized routing — frontend only needs to know one URL.
+#   2. Handles cross-cutting concerns like auth, rate limiting, logging in one place.
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PersistenceUnitSettings">
+    <persistence-units>
+      <persistence-unit moduleName="ameya_kathale_post_test" name="ameya_kathale_post_test" framework="JPA" ormUnit="ameya_kathale_post_test:ameya_kathale_post_test" defaultDataSourceId="5e5351f7-195b-410f-8ebf-7e0b90b1d994" />
+    </persistence-units>
+  </component>
+</project>

@@ -1,0 +1,21 @@
+// Q8 - N+1 Problem Explanation
+
+/*
+ N+1 Problem:
+   When you fetch a list of entities (1 query), and JPA fires a separate query for
+   each entity's lazy-loaded relationship (N queries), you end up with N+1 total queries.
+
+ Example:
+   List<Order> orders = orderRepo.findAll();   // 1 query — fetches 10 orders
+   for (Order o : orders) {
+       o.getItems().size();  // 1 query per order — 10 more queries
+   }
+   Total: 11 queries instead of 1.
+
+ Most common cause:
+   Lazy loading (FetchType.LAZY) on a @OneToMany or @ManyToOne relationship.
+
+ Fix with JOIN FETCH:
+   @Query("SELECT o FROM Order o JOIN FETCH o.items")
+   This tells JPA to load orders AND their items in one SQL JOIN — just 1 query total.
+*/

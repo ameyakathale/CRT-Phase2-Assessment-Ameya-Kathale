@@ -1,0 +1,50 @@
+// Q18 - @Mock vs @MockBean
+
+/*
+ @Mock (Mockito):
+   Creates a mock object in plain unit tests — no Spring context is loaded at all.
+   Fast. Used with @ExtendWith(MockitoExtension.class).
+   Use it when you only want to test one class and its logic, nothing else.
+
+ @MockBean (Spring Boot Test):
+   Creates a mock AND registers it as a Spring bean, replacing the real one in the app context.
+   Slower — Spring context starts up.
+   Use it when you need the full context (e.g. testing a controller with MockMvc)
+   but want to control what the repository or service returns.
+
+ Example using @MockBean:
+*/
+
+package com.test.sectionD.q18;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.Mockito.when;
+
+@SpringBootTest
+public class ProductServiceIntegrationTest {
+
+    @MockBean
+    private ProductRepository repo;
+
+    @Autowired
+    private ProductService service;
+
+    @Test
+    void contextLoads_andServiceWorks() {
+        Product p = new Product();
+        p.setId(1L);
+        p.setName("Phone");
+
+        when(repo.findById(1L)).thenReturn(Optional.of(p));
+
+        Product result = service.getById(1L);
+        assertNotNull(result);
+    }
+}

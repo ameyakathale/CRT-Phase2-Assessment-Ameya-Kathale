@@ -1,0 +1,19 @@
+// Q16 - Splitting Monolith into Microservices
+
+/*
+ (a) 3 Benefits:
+     1. Independent deployment — update OrderModule without touching UserModule or ProductModule.
+     2. Independent scaling — if orders spike, scale only order-service without extra cost elsewhere.
+     3. Technology flexibility — each service can use its own DB or language if needed.
+
+ (b) 2 Challenges:
+     1. Distributed debugging — a single user request spans multiple services, making errors harder to trace.
+     2. Network overhead — inter-service HTTP calls add latency that didn't exist inside a monolith.
+
+ (c) How Eureka + API Gateway work together for a React frontend:
+     - Each service (user-service, order-service, product-service) starts up and registers itself with Eureka.
+     - API Gateway also connects to Eureka, so it always knows which instances are running and their addresses.
+     - React sends all requests to a single Gateway URL (e.g. https://api.myapp.com).
+     - Gateway matches the path (/api/orders/**, /api/users/**) and forwards to the correct service,
+       using Eureka to resolve the service name to a live instance IP automatically.
+*/

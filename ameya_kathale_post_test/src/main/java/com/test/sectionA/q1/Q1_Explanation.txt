@@ -1,0 +1,9 @@
+// Q1 - Bean Lifecycle Output
+
+Output when Spring Boot starts:
+  Constructor called
+  Init called
+
+Reasons:
+  1. Constructor runs first — Spring calls it to instantiate the bean.
+  2. @PostConstruct runs after the bean is created and dependencies are injected.
